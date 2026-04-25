@@ -1,0 +1,25 @@
+[package]
+name = "ccnest-launcher"
+version = "0.1.0"
+edition = "2021"
+description = "Tray-resident global hotkey launcher for Claude Code (Windows-first companion to ccnest)"
+license = "MIT"
+repository = "https://github.com/mitama987/ccnest-launcher"
+readme = "README.md"
+keywords = ["claude", "hotkey", "tray", "launcher", "windows"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+global-hotkey = "0.7"
+tray-icon = "0.22"
+tao = "0.35"
+anyhow = "1"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[[bin]]
+name = "ccnest-launcher"
+path = "src/main.rs"
